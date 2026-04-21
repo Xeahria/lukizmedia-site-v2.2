@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasiekimai (Achievements)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/jpg" href="assets/logo.jpg">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-left">Lukizmedia</div>
+    <ul class="nav-right">
+        <li><a href="index.html">Pagrindinis (Home)</span></a></li>
+        <li><a href="portfolio.html">Galerija (Portfolio)</span></a></li>
+        <li><a href="naujienos.html">Naujienos (Updates)</a></li>
+        <li><a href="achievements.html">Pasiekimai (Achievements)</span></a></li>
+    </ul>
+</nav>
+
+<section class="achievements-page">
+    <h2>Pasiekimai ir Paminėjimai <span>(Achievements & Features)</span></h2>
+
+    <div class="achievements-grid">
+
+        <div class="achievement-item">
+            <h3>Padėkos (Appreciation posters)</h3>
+            <ul>
+                <li>• Lithuanian Streets Sezono Atidarymas'26 Jonava - media padėka + KIA maikutė</li>
+                <li>• MiamiBMWClub - Vakaro partneris</li>
+                <li>• Yume Drift '24 & 25 Media Pass'ai, VIP apyrankės</li>
+                <li>• Lithuanian Streets Sezono Atidarymas'25 Anykščiai - media padėka</li>
+                <li>• A1 Knights Rhythm of The Summer - media padėka</li>
+                <li>• #DriftMolėtai2024 Media Pass'as</li>
+                <li>• MiamiBMWClub & VilkaviskisAutoclub Sezono Atidarymas'23 - media padėka</li>
+                <li>• MiamiBMWClub Sezono Uždarymas'23 - padėką už bendradarbiavimą</li>
+                <li>• MiamiBMWClub Vakaro Chill'as Su #MBC - padėką už dalyvavimą</li>
+            </ul>
+        </div>
+
+        <div class="achievement-item">
+            <h3>Bendradarbiavimai (Collaborations)</h3>
+            <ul>
+                <li>• DriftArena.lt</li>
+                <li>• Drifting.lt</li>
+                <li>• DriftTaxi.lt</li>
+                <li>• Rev & Shred Drift Team</li>
+                <li>• MiamiBMWClub</li>
+                <li>• Lithuanian Streets autoklubas</li>
+                <li>• A1 Knights auto & moto klubas</li>
+            </ul>
+        </div>
+
+        <div class="achievement-item">
+            <h3>Kur buvo panaudotos mano nuotraukos (Where my photos were used)</h3>
+            <ul>
+                <li>• Padėkų bei asmeninių automobilių plakatai</li>
+                <li>• Renginių reklaminiai plakatai</li>
+                <li>• Įvairių drifto komandų bei pilotų soc. tinkluose</li>
+                <li>• 15min.lt naujienų portale</li>
+                <li>• Delfi.lt naujienų portale</li>
+                <li>• Driftas.lt portale</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © <span id="year-range"></span> Lukizmedia
+</footer>
+
+<script>
+    const startYear = 2023;
+    const currentYear = new Date().getFullYear();
+    document.getElementById("year-range").textContent =
+        startYear === currentYear ? startYear : `${startYear} – ${currentYear}`;
+</script>
+
+<script>
+    window.addEventListener("load", () => {
+        document.body.classList.add("loaded");
+    });
+</script>
+
+<!-- Slide-Up Contact Trigger (button that opens the panel) -->
+<div class="contact-trigger">Susisiekti (Contact Me)</div>
+
+<!-- Slide-Up Contact Panel (the panel that slides up) -->
+<div class="contact-slideup" id="contactPanel">
+
+    <!-- Header (title + close button) -->
+    <div class="contact-header">
+        <button class="close-contact" onclick="closeContact()">✕</button>
+    </div>
+
+<form action="send.php" method="POST" class="contact-form">
+    <input type="text" name="name" placeholder="Tavo vardas (Your name)" required>
+    <input type="email" name="email" placeholder="Tavo el. paštas (Your email)" required>
+    <textarea name="message" placeholder="Tavo žinutė (Your message)" required></textarea>
+
+    <button type="submit">Siųsti</button>
+</form>
+</div>
+
+<!-- Slide-up open/close logic -->
+<script>
+    // Open panel
+    document.querySelector(".contact-trigger").onclick = () => {
+        document.getElementById("contactPanel").classList.add("open");
+    };
+
+    // Close panel
+    function closeContact() {
+        document.getElementById("contactPanel").classList.remove("open");
+    }
+
+    // Ensure panel is closed on page load
+    window.onload = () => {
+        document.getElementById("contactPanel").classList.remove("open");
+    };
+</script>
+
+</body>
+</html>

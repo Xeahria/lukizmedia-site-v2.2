@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <title>Ačiū!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/jpg" href="assets/logo.jpg">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-left">Lukizmedia</div>
+    <ul class="nav-right">
+        <li><a href="index.html">Pagrindinis (Home)</a></li>
+        <li><a href="portfolio.html">Galerija (Portfolio)</a></li>
+        <li><a href="naujienos.html">Naujienos (Updates)</a></li>
+        <li><a href="achievements.html">Pasiekimai (Achievements)</a></li>
+    </ul>
+</nav>
+
+<section class="contact" style="margin-top: 120px;">
+    <h2>Ačiū! <span>(Thank you!)</span></h2>
+    <p>Jūsų žinutė sėkmingai išsiųsta, susisieksiu kuo greičiau. (Your message has been sent successfully, I will contact you as soon as possible)</p>
+    <a href="index.html" class="back-btn">Grįžti į pagrindinį</a>
+</section>
+
+<script>
+    window.addEventListener("load", () => {
+        document.body.classList.add("loaded");
+    });
+</script>
+
+<!-- Slide-Up Contact Trigger (button that opens the panel) -->
+<div class="contact-trigger">Susisiekti (Contact Me)</div>
+
+<!-- Slide-Up Contact Panel (the panel that slides up) -->
+<div class="contact-slideup" id="contactPanel">
+
+    <!-- Header (title + close button) -->
+    <div class="contact-header">
+        <button class="close-contact" onclick="closeContact()">✕</button>
+    </div>
+
+    <!-- Netlify Form (sends message to your Netlify dashboard/email) -->
+<form action="send.php" method="POST" class="contact-form">
+    <input type="text" name="name" placeholder="Tavo vardas (Your name)" required>
+    <input type="email" name="email" placeholder="Tavo el. paštas (Your email)" required>
+    <textarea name="message" placeholder="Tavo žinutė (Your message)" required></textarea>
+
+    <button type="submit">Siųsti</button>
+</form>
+</div>
+
+<!-- Slide-up open/close logic -->
+<script>
+    // Open panel
+    document.querySelector(".contact-trigger").onclick = () => {
+        document.getElementById("contactPanel").classList.add("open");
+    };
+
+    // Close panel
+    function closeContact() {
+        document.getElementById("contactPanel").classList.remove("open");
+    }
+
+    // Ensure panel is closed on page load
+    window.onload = () => {
+        document.getElementById("contactPanel").classList.remove("open");
+    };
+</script>
+
+</body>
+</html>

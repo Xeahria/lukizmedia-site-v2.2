@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naujienos (News)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/jpg" href="assets/logo.jpg">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">Lukizmedia</div>
+    <ul class="nav-right">
+        <li><a href="index.html">Pagrindinis (Home)</span></a></li>
+        <li><a href="portfolio.html">Galerija (Portfolio)</span></a></li>
+        <li><a href="naujienos.html">Naujienos (Updates)</a></li>
+        <li><a href="achievements.html">Pasiekimai (Achievements)</span></a></li>
+    </ul>
+</nav>
+
+<section class="naujienu-siena mobile-siena">
+    <h2>Naujienos</h2>
+
+    <div class="siena">
+
+<article class="postas">
+    <div class="postas-info">
+        <h3>Lithuanian Streets sezono atidarymas Jonavoje</h3>
+        <p class="data">2026-04-19</p>
+    </div>
+
+    <p class="tekstas">
+        Šiandien apsilankiau Lithuanian Streets sezono atidaryme Jonavoje. Renginys sulaukė tikrai nemažai automobilių, žmonių ir geros nuotaikos — puiki pradžia naujam sezonui.
+    </p>
+
+    <p class="tekstas">
+        Prifotkinau nemažai kadrų, išbandžiau kelis kampus ir šiaip smagiai praleidau laiką tarp bendraminčių. 
+    </p>
+
+    <p class="tekstas">
+        Artimiausiu metu pradėsiu rūšiavimą ir atrinksiu geriausias nuotraukas — rezultatai netrukus pasirodys galerijoje.
+    </p>
+</article>
+
+
+        <article class="postas">
+            <div class="postas-info">
+                <h3>Ruošiuosi Lithuanian Streets sezono atidarymui Jonavoje</h3>
+                <p class="data">2026-04-17</p>
+            </div>
+            <p class="tekstas">
+                Susitvarkiau visą įrangą: baterijos pakrautos, objektyvai nuvalyti, atminties kortelės ištuštintos ir paruoštos darbui. Radau žmogų, su kuriuo važiuosiu į renginį, todėl labai tikėtina, kad būsiu ten nuo pat pradžios iki paskutinės minutės.
+            </p>
+            <p class="tekstas">
+                Dabar beliko tik laukti sekmadienio — nusimato pilna diena veiksmo ir gerų kadrų.
+            </p>
+        </article>
+
+        <article class="postas">
+            <div class="postas-info">
+                <h3>Oficialus svetainės atidarymas</h3>
+                <p class="data">2026-04-16</p>
+            </div>
+            <p class="tekstas">
+                Ši svetainė jau kurį laiką veikė kaip bandomoji versija, bet šiandien pagaliau pabaigiau ją atnaujintį į galutinę, pilnai išbandytą versiją.
+            </p>
+            <p class="tekstas">
+                Čia talpinsiu savo darbus, naujienas, renginių planus ir viską, kas susiję su mano veikla.
+            </p>
+            <p class="tekstas">
+                Tikiu, kad ši versija išliks ilgam kaip pagrindinė mano vieta internete, kurioje galėsite sekti mano projektus bei augimą.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    © <span id="year-range"></span> Lukizmedia
+</footer>
+
+<script>
+    const startYear = 2023;
+    const currentYear = new Date().getFullYear();
+    document.getElementById("year-range").textContent =
+        startYear === currentYear ? startYear : `${startYear} – ${currentYear}`;
+</script>
+
+<!-- Contact Trigger -->
+<div class="contact-trigger">Susisiekti</div>
+
+<!-- Slide-Up Contact Panel -->
+<div class="contact-slideup" id="contactPanel">
+    <div class="contact-header">
+        <button class="close-contact" onclick="closeContact()">✕</button>
+    </div>
+
+<form action="send.php" method="POST" class="contact-form">
+    <input type="text" name="name" placeholder="Tavo vardas (Your name)" required>
+    <input type="email" name="email" placeholder="Tavo el. paštas (Your email)" required>
+    <textarea name="message" placeholder="Tavo žinutė (Your message)" required></textarea>
+
+    <button type="submit">Siųsti</button>
+</form>
+</div>
+
+<script>
+    document.querySelector(".contact-trigger").onclick = () => {
+        document.getElementById("contactPanel").classList.add("open");
+    };
+
+    function closeContact() {
+        document.getElementById("contactPanel").classList.remove("open");
+    }
+</script>
+
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+</script>
+
+</body>
+</html>
